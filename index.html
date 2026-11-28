@@ -37,7 +37,7 @@
             border-radius: 50%;
             position: fixed;
             pointer-events: none;
-            z-index: 10000;
+            z-index: 30000;
         }
 
         /* --- Cosmos 배경 모션 --- */
@@ -202,12 +202,167 @@
         .email { font-size: 1.7rem; font-weight: 800; color: #fff; text-decoration: none; opacity: 0.5; transition: 0.3s; }
         .email:hover { opacity: 0.9; }
 
+        /* --- 문의 팝업 모달 스타일 --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 20000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: rgba(18, 18, 18, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            width: 100%;
+            max-width: 520px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 2rem;
+            line-height: 1;
+            transition: color 0.2s;
+            cursor: pointer !important;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+        }
+
+        .modal-header h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .modal-header p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: #fff;
+            font-size: 0.95rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: border-color 0.2s, background 0.2s;
+            cursor: text !important;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .modal-actions button {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-family: inherit;
+            cursor: pointer !important;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-dim);
+        }
+
+        .btn-cancel:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-submit {
+            background: #fff;
+            border: 1px solid #fff;
+            color: #000;
+        }
+
+        .btn-submit:hover {
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateY(-2px);
+        }
+
         @media (max-width: 768px) {
             .info-item { flex-direction: column; }
             .info-item .desc { text-align: left; margin-top: 15px; }
             .section-header { font-size: 1.6rem; }
             .card h3 { font-size: 1.4rem; }
             #cursor-dot { display: none; }
+            .modal-card { padding: 30px 20px; }
         }
     </style>
 </head>
@@ -282,7 +437,7 @@
             <!-- 2026 PROJECTS -->
             <div style="text-align:center; color:#555; letter-spacing:3px; font-size:0.8rem; margin-top:50px;">- 2026 -</div>
             <div class="project-grid">
-                <!-- 2026 2학기 (영문 수정 적용) -->
+                <!-- 2026 2학기 -->
                 <a href="https://hyunzij.github.io/connect-culturekr/" target="_blank" class="card">
                     <div>
                         <h3>Itsori<br>Soul in Sound</h3>
@@ -356,9 +511,39 @@
             </div>
         </main>
 
+        <!-- 푸터 이메일 수정 -->
         <footer id="contact">
-            <a href="mailto:20223732@hallym.ac.kr" class="email">20223732@hallym.ac.kr</a>
+            <a href="mailto:hyunz2j@gmail.com" class="email">hyunz2j@gmail.com</a>
         </footer>
+    </div>
+
+    <!-- 문의 팝업 모달 안내 문구 수정 -->
+    <div id="mail-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="modal-close-btn" aria-label="닫기">&times;</button>
+            <div class="modal-header">
+                <h3>CONTACT ME</h3>
+                <p>hyunz2j@gmail.com 로 메일을 전송합니다.</p>
+            </div>
+            <form id="mail-form">
+                <div class="form-group">
+                    <label for="mailSender">보내는 사람</label>
+                    <input type="text" id="mailSender" placeholder="이름 또는 이메일 주소를 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label for="mailSubject">문의 제목</label>
+                    <input type="text" id="mailSubject" placeholder="문의 제목을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label for="mailBody">문의 내용</label>
+                    <textarea id="mailBody" rows="5" placeholder="문의 내용을 작성해주세요" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="modal-cancel-btn">취소</button>
+                    <button type="submit" class="btn-submit">메일 전송</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script>
@@ -400,6 +585,61 @@
             const blurVal = Math.min(scroll / 60, 20);
             document.querySelector('.cosmos-container').style.filter = `blur(${blurVal}px)`;
             document.querySelector('.cosmos-container').style.opacity = 1 - Math.min(scroll / 1000, 0.7);
+        });
+
+        /* --- 메일 문의 팝업 모달 스크립트 --- */
+        const mailModal = document.getElementById('mail-modal');
+        const emailTriggers = document.querySelectorAll('.email');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalCancelBtn = document.getElementById('modal-cancel-btn');
+        const mailForm = document.getElementById('mail-form');
+
+        function openModal() {
+            mailModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            mailModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        emailTriggers.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal();
+            });
+        });
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalCancelBtn.addEventListener('click', closeModal);
+
+        mailModal.addEventListener('click', (e) => {
+            if (e.target === mailModal) {
+                closeModal();
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mailModal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // 전송 대상 이메일 주소 수정
+        mailForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const sender = document.getElementById('mailSender').value.trim();
+            const subject = document.getElementById('mailSubject').value.trim();
+            const body = document.getElementById('mailBody').value.trim();
+
+            const fullBody = `보내는 사람: ${sender}\n\n문의 내용:\n${body}`;
+            const targetMail = "hyunz2j@gmail.com";
+            const mailtoUrl = `mailto:${targetMail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+
+            window.location.href = mailtoUrl;
+            closeModal();
+            mailForm.reset();
         });
     </script>
 </body>
