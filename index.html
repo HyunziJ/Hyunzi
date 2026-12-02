@@ -442,7 +442,16 @@
             <!-- 2026 PROJECTS -->
             <div style="text-align:center; color:#555; letter-spacing:3px; font-size:0.8rem; margin-top:50px;">- 2026 -</div>
             <div class="project-grid">
-                <!-- 2026 2학기 -->
+                <!-- 2026 2학기 신규 추가: 학과 수업 가이드라인 제작 (게임과 스포테인먼트) -->
+                <a href="https://game-sportainmentsyllabus-guide.vercel.app/" target="_blank" class="card">
+                    <div>
+                        <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 1px;">COURSE GUIDE</span>
+                        <h3 style="margin-top: 10px;">Game & Sportainment<br>Syllabus Guide</h3>
+                    </div>
+                    <span style="color: rgba(255,255,255,0.4); font-size: 0.8rem;">2026 2nd SEMESTER ↗</span>
+                </a>
+
+                <!-- 2026 2학기 기존 프로젝트들 -->
                 <a href="https://hyunzij.github.io/connect-culturekr/" target="_blank" class="card">
                     <div>
                         <h3>Itsori<br>Soul in Sound</h3>
@@ -591,7 +600,7 @@
             document.querySelector('.cosmos-container').style.opacity = 1 - Math.min(scroll / 1000, 0.7);
         });
 
-        /* --- 실제 Formspree 메일 전송 스크립트 --- */
+        /* --- Formspree 메일 전송 연동 --- */
         const FORMSPREE_URL = "https://formspree.io/f/xljbkjod";
 
         const mailModal = document.getElementById('mail-modal');
@@ -659,7 +668,7 @@
                 });
 
                 if (response.ok) {
-                    alert("메일이 성공적으로 전송되었습니다!\n작성해주신 내용이 Gmail로 전달되었습니다.\n빠른 시일 내에 남겨주신 메일로 답변드리겠습니다.");
+                    alert("메일이 성공적으로 전송되었습니다!\n작성해주신 내용이 Gmail로 전달되었습니다.");
                     mailForm.reset();
                     closeModal();
                 } else {
@@ -667,7 +676,7 @@
                 }
             } catch (error) {
                 console.error("Mail send error:", error);
-                alert("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해주시거나 hyunz2j@gmail.com 으로 직접 보내주세요.");
+                alert("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = "메일 전송";
